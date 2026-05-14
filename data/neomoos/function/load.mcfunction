@@ -3,13 +3,21 @@ forceload remove all
 forceload add 0 0 0 0
 
 # gamerules
-gamerule doMobSpawning false
-gamerule mobGriefing false
-gamerule doFireTick false
-gamerule doImmediateRespawn true
-gamerule locatorBar false
-gamerule announceAdvancements false
-gamerule showDeathMessages false
+# gamerule doMobSpawning false
+# gamerule mobGriefing false
+# gamerule doFireTick false
+# gamerule doImmediateRespawn true
+# gamerule locatorBar false
+# gamerule announceAdvancements false
+# gamerule showDeathMessages false
+
+gamerule spawn_mobs false
+gamerule mob_griefing false
+gamerule fire_spread_radius_around_player 0
+gamerule immediate_respawn true
+gamerule locator_bar false
+gamerule show_advancement_messages false
+gamerule show_death_messages false
 
 # scores
 scoreboard objectives add edit_browser_item_math dummy
@@ -32,14 +40,14 @@ scoreboard objectives add join trigger
 scoreboard objectives add spawn trigger
 scoreboard objectives add gamemode trigger
 scoreboard objectives add myplotsettings trigger
-    scoreboard objectives add default_visitor_gamemode trigger
-    scoreboard objectives add give_plotbuilding_items trigger
-    scoreboard objectives add allow_visits trigger
-    scoreboard objectives add allow_visitor_block_interactions trigger
-    scoreboard objectives add disableothertriggers trigger
-    scoreboard objectives add edit_desc trigger
-    scoreboard objectives add edit_name trigger
-    scoreboard objectives add edit_icon trigger
+scoreboard objectives add default_visitor_gamemode trigger
+scoreboard objectives add give_plotbuilding_items trigger
+scoreboard objectives add allow_visits trigger
+scoreboard objectives add allow_visitor_block_interactions trigger
+scoreboard objectives add disableothertriggers trigger
+scoreboard objectives add edit_desc trigger
+scoreboard objectives add edit_name trigger
+scoreboard objectives add edit_icon trigger
 
 # teams
 team add neomoose

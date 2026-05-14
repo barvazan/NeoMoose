@@ -7,6 +7,7 @@ data modify entity @s Health set value 20
 clear @s
 effect clear @s
 gamemode adventure @s
+
 item replace entity @s hotbar.4 with \
     carrot_on_a_stick\
     [\

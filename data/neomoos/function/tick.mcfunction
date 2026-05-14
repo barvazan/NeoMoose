@@ -1,18 +1,18 @@
-execute as @a at @s run function code:tick/as_all_players
+execute as @a at @s run function neomoos:tick/as_all_players
 
 # prevent saved hotbar abuse
 execute as @e[type=marker,tag=SPAWN] at @s unless block ~ ~-2 ~ test_block[mode=start] run kill @s
 execute as @e[type=marker,tag=SPAWN] at @s unless block ~ ~-3 ~ test_block[mode=start] run kill @s
 execute as @e[type=marker,tag=PLOT] at @s unless block ~ ~ ~ test_block[mode=start] run kill @s
-execute as @a run function code:tick/inv_stuff_pre with entity @s
+execute as @a run function neomoos:tick/inv_stuff_pre with entity @s
 kill @e[type=command_block_minecart]
 kill @e[type=spawner_minecart]
 
 kill @e[type=ender_pearl]
 stopsound @a * entity.ender_dragon.death
 
-execute as @e[type=#apply_cramming] at @s store result score @s fake_cramming run execute if entity @e[type=#apply_cramming,distance=..3]
-execute as @e[type=#apply_cramming] at @s if score @s fake_cramming matches 10.. run kill @s
+execute as @e[type=#neomoos:apply_cramming] at @s store result score @s fake_cramming run execute if entity @e[type=#neomoos:apply_cramming,distance=..3]
+execute as @e[type=#neomoos:apply_cramming] at @s if score @s fake_cramming matches 10.. run kill @s
 
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_model_data":{strings:["plot item"]}}}}]
 
@@ -24,22 +24,22 @@ team join neomoose ConnMighty
 
 data modify storage join macroend set value ')"],multiline:{max_lines:1,height:17}}],after_action:"close",actions:[{label:"Join",action:{type:"minecraft:dynamic/run_command",template:"/trigger join set $(id)"}}]}'
 execute as @a[scores={use=1..}] store result storage join myid long 1 run scoreboard players get @s id
-execute as @a[scores={use=1..}] if items entity @s weapon.* *[custom_data={item:"navigator"}] run function code:use with storage join
+execute as @a[scores={use=1..}] if items entity @s weapon.* *[custom_data={item:"navigator"}] run function neomoos:use with storage join
 scoreboard players reset @a[scores={use=1..}] use
 
 # join worlds
 execute as @a[scores={join=1..}] store result storage join id long 1 run scoreboard players get @s join
-execute as @a[scores={join=1..}] run function code:join with storage join
-function code:bedrockensure with storage join
+execute as @a[scores={join=1..}] run function neomoos:join with storage join
+function neomoos:bedrockensure with storage join
 
-execute as @a[scores={browse=1..}] run function code:use
+execute as @a[scores={browse=1..}] run function neomoos:use
 
 # leaving plot
 execute as @a unless score @s died matches -2147483648..2147483647 run scoreboard players set @s died 0
 
 tag @r[scores={died=0},gamemode=creative] add CHOSEN
 execute as @r[tag=CHOSEN] store result storage join chosenid long 1 run scoreboard players get @s currentplot
-execute as @r[tag=CHOSEN] at @s unless entity @n[type=marker,tag=SPAWN,distance=..1000] run function code:detect_leftplot with storage join
+execute as @r[tag=CHOSEN] at @s unless entity @n[type=marker,tag=SPAWN,distance=..1000] run function neomoos:detect_leftplot with storage join
 tag @a remove CHOSEN
 
 # player ids
@@ -51,19 +51,19 @@ execute as @a[gamemode=adventure] unless score @s currentplot = @s id run clear 
 execute as @e[type=block_display,tag=refiller,tag=!old] at @s run playsound block.stone.place master @a ~ ~ ~
 execute as @e[type=block_display,tag=refiller,tag=!old] at @s run setblock ~ ~ ~ barrier
 execute as @e[type=block_display,tag=refiller,tag=!old] run tag @s add old
-execute as @e[type=block_display,tag=refiller] at @s run function code:chestrefiller
+execute as @e[type=block_display,tag=refiller] at @s run function neomoos:chestrefiller
 
 # command runner block
 execute as @a[gamemode=adventure] unless score @s currentplot = @s id run clear @s bat_spawn_egg[item_model="command_block"]
 execute as @e[type=block_display,tag=runner,tag=!old] at @s run playsound block.stone.place master @a ~ ~ ~
 execute as @e[type=block_display,tag=runner,tag=!old] at @s run setblock ~ ~ ~ barrier
 execute as @e[type=block_display,tag=runner,tag=!old] run tag @s add old
-execute as @e[type=block_display,tag=runner] at @s unless score $commandrunner_cooldown count matches 1.. run function code:commandrunner/commandrunner with entity @s
+execute as @e[type=block_display,tag=runner] at @s unless score $commandrunner_cooldown count matches 1.. run function neomoos:commandrunner/commandrunner with entity @s
 scoreboard players remove $commandrunner_cooldown count 1
 execute as @e[type=block_display,tag=runner] at @s positioned ~ ~-1 ~ unless entity @n[type=interaction,distance=..0.1] run summon interaction ~ ~ ~ {width:1.05,height:1.05,Tags:["openhere"]}
 
 execute as @e[type=interaction,tag=openhere] at @s unless block ~ ~ ~ barrel run kill @s
-execute as @e[type=interaction,tag=openhere] at @s if data entity @s interaction on target run inventory @s block ~ ~ ~ Container
+execute as @e[type=interaction,tag=openhere] at @s if data entity @s interaction on target run tellraw @s ["Container", {"block":"~ ~ ~","nbt":""}]
 execute as @e[type=interaction,tag=openhere] at @s if data entity @s interaction run data remove entity @s interaction
 
 clear @a red_stained_glass_pane[item_name="Selector"]
@@ -99,23 +99,23 @@ execute as @e[type=interaction,tag=discord] at @s if data entity @s interaction 
 execute as @e[type=interaction,tag=discord] at @s if data entity @s interaction run data remove entity @s interaction
 
 # browser
-execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:left}] run function code:browser/browse_left
-execute as @a if items entity @s container.* *[custom_data~{neobrowser:left}] run function code:browser/browse_left
-execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:left}] run function code:browser/browse_left
+execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:left}] run function neomoos:browser/browse_left
+execute as @a if items entity @s container.* *[custom_data~{neobrowser:left}] run function neomoos:browser/browse_left
+execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:left}] run function neomoos:browser/browse_left
 
-execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:right}] run function code:browser/browse_right
-execute as @a if items entity @s container.* *[custom_data~{neobrowser:right}] run function code:browser/browse_right
-execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:right}] run function code:browser/browse_right
+execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:right}] run function neomoos:browser/browse_right
+execute as @a if items entity @s container.* *[custom_data~{neobrowser:right}] run function neomoos:browser/browse_right
+execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:right}] run function neomoos:browser/browse_right
 
-execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:plot}] run function code:browser/join_from_browser
-execute as @a if items entity @s container.* *[custom_data~{neobrowser:plot}] run function code:browser/browse_same
-execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:plot}] run function code:browser/browse_same
+execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:plot}] run function neomoos:browser/join_from_browser
+execute as @a if items entity @s container.* *[custom_data~{neobrowser:plot}] run function neomoos:browser/browse_same
+execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:plot}] run function neomoos:browser/browse_same
 
-execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:empty}] run function code:browser/browse_same
-execute as @a if items entity @s container.* *[custom_data~{neobrowser:empty}] run function code:browser/browse_same
-execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:empty}] run function code:browser/browse_same
+execute as @a if items entity @s player.cursor *[custom_data~{neobrowser:empty}] run function neomoos:browser/browse_same
+execute as @a if items entity @s container.* *[custom_data~{neobrowser:empty}] run function neomoos:browser/browse_same
+execute as @a if items entity @s weapon.offhand *[custom_data~{neobrowser:empty}] run function neomoos:browser/browse_same
 
 execute as @a if items entity @s weapon.offhand *[custom_data~{neoui:true}] run item replace entity @s weapon.offhand with air
 clear @a *[custom_data~{neoui:true}]
 
-execute as @r[tag=!got_initial_browser_item] run function code:browser/items/give_browser_item_setup
+execute as @r[tag=!got_initial_browser_item] run function neomoos:browser/items/give_browser_item_setup

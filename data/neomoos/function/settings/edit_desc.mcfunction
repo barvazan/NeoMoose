@@ -11,6 +11,6 @@ execute if score @s edit_browser_item_math matches 65.. run return run tellraw @
 $data modify storage temp edit_browser_item.$(id).id set value $(id)
 $execute if score @s edit_browser_item_math matches 33.. run data modify storage temp edit_browser_item.$(id).string_beginning set string storage temp edit_browser_item.$(id).string 0 32
 $execute if score @s edit_browser_item_math matches 33.. run data modify storage temp edit_browser_item.$(id).string set string storage temp edit_browser_item.$(id).string 33
-$execute if score @s edit_browser_item_math matches 33.. run function code:settings/merge_string with storage temp edit_browser_item.$(id)
+$execute if score @s edit_browser_item_math matches 33.. run function neomoos:settings/merge_string with storage temp edit_browser_item.$(id)
 
 $data modify storage browser plots[{join_id:$(id)}].desc set from storage temp edit_browser_item.$(id).string

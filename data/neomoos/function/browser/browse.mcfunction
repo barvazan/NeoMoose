@@ -20,24 +20,24 @@ item replace block 0 32 0 container.25 with gray_stained_glass_pane[item_name=""
 execute unless score @s browser_page matches 2147483647 run item replace block 0 32 0 container.26 with spectral_arrow[item_name={color:"light_purple",text:"next page"},custom_data={neobrowser:right,neoui:true}]
 
 # plots on this page
-function code:browser/prep_load_slot {slot:0}
-function code:browser/prep_load_slot {slot:1}
-function code:browser/prep_load_slot {slot:2}
-function code:browser/prep_load_slot {slot:3}
-function code:browser/prep_load_slot {slot:4}
-function code:browser/prep_load_slot {slot:5}
-function code:browser/prep_load_slot {slot:6}
-function code:browser/prep_load_slot {slot:7}
-function code:browser/prep_load_slot {slot:8}
-function code:browser/prep_load_slot {slot:9}
-function code:browser/prep_load_slot {slot:10}
-function code:browser/prep_load_slot {slot:11}
-function code:browser/prep_load_slot {slot:12}
-function code:browser/prep_load_slot {slot:13}
-function code:browser/prep_load_slot {slot:14}
-function code:browser/prep_load_slot {slot:15}
-function code:browser/prep_load_slot {slot:16}
-function code:browser/prep_load_slot {slot:17}
+function neomoos:browser/prep_load_slot {slot:0}
+function neomoos:browser/prep_load_slot {slot:1}
+function neomoos:browser/prep_load_slot {slot:2}
+function neomoos:browser/prep_load_slot {slot:3}
+function neomoos:browser/prep_load_slot {slot:4}
+function neomoos:browser/prep_load_slot {slot:5}
+function neomoos:browser/prep_load_slot {slot:6}
+function neomoos:browser/prep_load_slot {slot:7}
+function neomoos:browser/prep_load_slot {slot:8}
+function neomoos:browser/prep_load_slot {slot:9}
+function neomoos:browser/prep_load_slot {slot:10}
+function neomoos:browser/prep_load_slot {slot:11}
+function neomoos:browser/prep_load_slot {slot:12}
+function neomoos:browser/prep_load_slot {slot:13}
+function neomoos:browser/prep_load_slot {slot:14}
+function neomoos:browser/prep_load_slot {slot:15}
+function neomoos:browser/prep_load_slot {slot:16}
+function neomoos:browser/prep_load_slot {slot:17}
 
 # open ui
-inventory @s block 0 32 0 <b><i>NeoBrowser
+tellraw @s [{bold:true,italic:true,text:"NeoBrowser"},{"block":"0 32 0","nbt":""}]

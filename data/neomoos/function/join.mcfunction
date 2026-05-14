@@ -19,7 +19,7 @@ effect clear
 data remove entity @s fall_distance
 data remove entity @s Motion
 data modify entity @s Health set value 20
-function code:commandrunner/all_plottag_clear
+function neomoos:commandrunner/all_plottag_clear
 $tp @s $(id)0000 64 0
 $spawnpoint @s $(id)0000 64 0
 $scoreboard players set $$(id) id $(id)

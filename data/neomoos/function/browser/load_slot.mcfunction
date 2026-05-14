@@ -7,4 +7,4 @@ $data modify storage browser temp.name set from storage browser plots[$(id)].nam
 $data modify storage browser temp.desc set from storage browser plots[$(id)].desc
 $data modify storage browser temp.join_id set from storage browser plots[$(id)].join_id
 
-function code:browser/set_slot_item with storage browser temp
+function neomoos:browser/set_slot_item with storage browser temp

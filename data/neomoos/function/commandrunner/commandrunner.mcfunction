@@ -108,7 +108,7 @@ $data modify storage runner "$(UUID)".UUID set value "$(UUID)"
 $execute if items block ~ ~-1 ~ container.11 paper run data modify storage runner "$(UUID)".input set value ""
 $execute if items block ~ ~-1 ~ container.11 paper run data modify storage runner "$(UUID)".input set from block ~ ~-1 ~ Items[{Slot:10b}].components.minecraft:custom_name
 $execute if items block ~ ~-1 ~ container.11 paper if items block ~ ~-1 ~ container.10 writable_book run data modify storage runner "$(UUID)".input set from block ~ ~-1 ~ Items[{Slot:10b}].components."minecraft:writable_book_content".pages[0].raw
-$execute if items block ~ ~-1 ~ container.11 paper if items block ~ ~-1 ~ container.10 writable_book run function code:commandrunner/make_json_not_string with storage runner "$(UUID)"
+$execute if items block ~ ~-1 ~ container.11 paper if items block ~ ~-1 ~ container.10 writable_book run function neomoos:commandrunner/make_json_not_string with storage runner "$(UUID)"
 
 # get selector input
 $data modify storage runner "$(UUID)".selector_input set value ""
@@ -119,4 +119,4 @@ $execute if data storage runner {"$(UUID)":{selector_input:""}} run data modify 
 
 
 # run the command
-$execute if entity @s[tag=powered] run function code:commandrunner/selector with storage runner "$(UUID)"
+$execute if entity @s[tag=powered] run function neomoos:commandrunner/selector with storage runner "$(UUID)"
