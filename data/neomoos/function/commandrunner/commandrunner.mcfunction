@@ -13,16 +13,16 @@ execute if block ~1 ~ ~1 redstone_wire unless block ~1 ~ ~1 redstone_wire[power=
 execute if block ~-1 ~ ~-1 redstone_wire unless block ~-1 ~1 ~-1 redstone_wire[power=0] run tag @s add powered
 execute if block ~1 ~ ~-1 redstone_wire unless block ~1 ~ ~-1 redstone_wire[power=0] run tag @s add powered
 execute if block ~-1 ~ ~1 redstone_wire unless block ~-1 ~ ~1 redstone_wire[power=0] run tag @s add powered
-execute if block ~ ~1 ~ #lespowerables[powered=true] run tag @s add powered
-execute if block ~ ~2 ~ #lespowerables[powered=true] run tag @s add powered
-execute if block ~1 ~ ~ #lespowerables[powered=true] run tag @s add powered
-execute if block ~-1 ~ ~ #lespowerables[powered=true] run tag @s add powered
-execute if block ~ ~ ~1 #lespowerables[powered=true] run tag @s add powered
-execute if block ~ ~ ~-1 #lespowerables[powered=true] run tag @s add powered
-execute if block ~1 ~ ~1 #lespowerables[powered=true] run tag @s add powered
-execute if block ~-1 ~ ~-1 #lespowerables[powered=true] run tag @s add powered
-execute if block ~1 ~ ~-1 #lespowerables[powered=true] run tag @s add powered
-execute if block ~-1 ~ ~1 #lespowerables[powered=true] run tag @s add powered
+execute if block ~ ~1 ~ #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~ ~2 ~ #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~1 ~ ~ #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~-1 ~ ~ #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~ ~ ~1 #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~ ~ ~-1 #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~1 ~ ~1 #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~-1 ~ ~-1 #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~1 ~ ~-1 #neomoos:lespowerables[powered=true] run tag @s add powered
+execute if block ~-1 ~ ~1 #neomoos:lespowerables[powered=true] run tag @s add powered
 execute if block ~ ~1 ~ redstone_block run tag @s add powered
 execute if block ~ ~2 ~ redstone_block run tag @s add powered
 execute if block ~1 ~ ~ redstone_block run tag @s add powered
@@ -99,8 +99,8 @@ $data modify storage runner "$(UUID)".UUID set from entity @s UUID
 # get command
 $data modify storage runner "$(UUID)".function set value ""
 $data modify storage runner "$(UUID)".function set from block ~ ~-1 ~ Items[{Slot:11b}].components.minecraft:custom_name
-$execute if items block ~ ~-1 ~ container.11 paper[custom_name="kill"] if items block ~ ~-1 ~ container.15 #danger_selectors unless items block ~ ~-1 ~ container.13 red_stained_glass_pane run data modify storage runner "$(UUID)".function set value ""
-$execute if items block ~ ~-1 ~ container.11 paper[custom_name="tp"] if items block ~ ~-1 ~ container.15 #danger_selectors unless items block ~ ~-1 ~ container.13 red_stained_glass_pane run data modify storage runner "$(UUID)".function set value ""
+$execute if items block ~ ~-1 ~ container.11 paper[custom_name="kill"] if items block ~ ~-1 ~ container.15 #neomoos:danger_selectors unless items block ~ ~-1 ~ container.13 red_stained_glass_pane run data modify storage runner "$(UUID)".function set value ""
+$execute if items block ~ ~-1 ~ container.11 paper[custom_name="tp"] if items block ~ ~-1 ~ container.15 #neomoos:danger_selectors unless items block ~ ~-1 ~ container.13 red_stained_glass_pane run data modify storage runner "$(UUID)".function set value ""
 # danger commands go here ^^^
 
 # get input
